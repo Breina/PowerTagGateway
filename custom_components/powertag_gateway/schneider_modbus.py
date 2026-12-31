@@ -6,9 +6,8 @@ from datetime import datetime
 
 from pymodbus.client import ModbusTcpClient, AsyncModbusTcpClient  # type: ignore
 from pymodbus.constants import DeviceInformation  # type: ignore
-from pymodbus.pdu import ExceptionResponse  # type: ignore
 from pymodbus.client.mixin import ModbusClientMixin  # type: ignore
-from pymodbus.exceptions import ConnectionException, ModbusIOException  # type: ignore
+from pymodbus.exceptions import ConnectionException, ModbusException, ModbusIOException  # type: ignore
 
 GATEWAY_SLAVE_ID = 255
 SYNTHESIS_TABLE_SLAVE_ID_START = 247
@@ -1024,7 +1023,7 @@ class SchneiderModbus:
                     read_code=DeviceInformation.REGULAR, device_id=i
                 )
                 print(f"Yes {i}: {response}")
-            except ExceptionResponse as e:
+            except ModbusException as e:
                 print(f"Not {i}: {e}")
         # return self.client.read_device_information(read_code=DeviceInformation.REGULAR, device_id=slave_id)
 
